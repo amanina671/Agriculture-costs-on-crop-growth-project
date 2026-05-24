@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Security Optimization: Calculus in Malaysian Agriculture</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-brand {
+            background: linear-gradient(135deg, #0f172a 0%, #15803d 100%);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+
+    <header class="gradient-brand text-white py-12 px-6 shadow-md text-center">
+        <div class="max-w-4xl mx-auto">
+            <span class="bg-emerald-500 text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full">
+                SFM: Food Security Portfolio Component
+            </span>
+            <h1 class="text-3xl md:text-5xl font-black mt-4 mb-2 tracking-tight">
+                Calculus for Food Security
+            </h1>
+            <p class="text-emerald-100 text-lg md:text-xl font-light">
+                Optimizing Potassium Fertilizer Costs vs. Rice Yield Margins in Kedah (MADA)
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto p-4 md:p-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <section class="lg:col-span-1 space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-100">
+                <h2 class="text-xl font-bold text-emerald-800 flex items-center gap-2 mb-3">
+                    🌾 The Agro-Security Problem
+                </h2>
+                <p class="text-slate-600 leading-relaxed text-sm">
+                    In Malaysia's push for self-sufficiency level (SSL) in rice production, managing inputs efficiently is vital for <strong>Food Security</strong>. Potassium ($K$) fertilizer is critical for grain filling and strengthening paddy stalks against lodging during monsoon seasons.
+                </p>
+                <p class="text-slate-600 leading-relaxed text-sm mt-2">
+                    While initially boosting crop yields, excessive application of potassium encounters severe <strong>biological assimilation plateaus</strong>. Past this tipping point, the cost of additional fertilizer directly degrades the farmer's net profit margin without adding any extra grain yield. This application models the net profit margin to identify the precise point of maximum economic efficiency.
+                </p>
+            </div>
+
+            <div class="bg-slate-900 text-slate-100 p-6 rounded-2xl shadow-xs space-y-4">
+                <h3 class="text-lg font-bold text-emerald-400 border-b border-slate-700 pb-2">
+                    🧮 Mathematical Modeling
+                </h3>
+                
+                <div>
+                    <span class="block text-xs font-mono text-slate-400 uppercase tracking-wider">Net Profit Function</span>
+                    <p class="font-mono text-base bg-slate-950 p-2 rounded mt-1 border border-slate-800 text-emerald-300">
+                        f(x) = -0.5x² + 90x + 2000
+                    </p>
+                    <p class="text-xs text-slate-400 mt-1">
+                        Where <strong>x</strong> = Potassium input (kg/ha), and <strong>f(x)</strong> = Net economic profit margin (RM/ha).
+                    </p>
+                </div>
+
+                <div>
+                    <span class="block text-xs font-mono text-slate-400 uppercase tracking-wider">First Derivative (Rate of Change)</span>
+                    <p class="font-mono text-base bg-slate-950 p-2 rounded mt-1 border border-slate-800 text-amber-300">
+                        f'(x) = -x + 90
+                    </p>
+                    <p class="text-xs text-slate-400 mt-1">
+                        Represents the <strong>marginal financial yield change</strong> per kg of nutrient added. The peak sustainable production threshold is achieved exactly when $f'(x) = 0$.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-100 text-xs">
+                <h3 class="font-bold text-slate-700 uppercase tracking-wider mb-2">📊 Data Reference Frameworks</h3>
+                <ul class="space-y-2 text-slate-500 list-disc pl-4">
+                    <li><strong>Agronomic Yield Thresholds:</strong> Modeled using regional performance curves published by the <em>Muda Agricultural Development Authority (MADA)</em> (Webpage: "Paddy Production Statistics and Achievement Guidelines").</li>
+                    <li><strong>Market Input Valuations:</strong> Baseline production constraints mapped to standard fertilizer retail baselines tracked via the <em>Ministry of Agriculture and Food Security (KPKM)</em> portal.</li>
+                </ul>
+            </div>
+
+        </section>
+
+        <section class="lg:col-span-2 space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl shadow-xs border border-slate-100">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 gap-2">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-800">Dynamic Profit Optimization Model</h2>
+                        <p class="text-xs text-slate-400">Click on any data node along the plotted timeline curve to execute the calculus processor.</p>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs rounded-lg p-2 font-medium">
+                        💡 Key Target: Perfect efficiency rests precisely where the rate of change reaches zero.
+                    </div>
+                </div>
+
+                <div class="relative h-[350px] md:h-[400px] w-full">
+                    <canvas id="foodSecurityChart"></canvas>
+                </div>
+            </div>
+
+            <div id="feedbackWrapper" class="bg-slate-100 border border-slate-200 rounded-2xl p-6 transition-all duration-300">
+                <div id="idleStateText" class="text-center py-8 text-slate-400 text-sm">
+                    🖱️ Select an active data node on the line graph above to compute the derivative and display the food security impact breakdown.
+                </div>
+                
+                <div id="activeStateContent" class="hidden space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-200 pb-3">
+                        <h3 class="font-bold text-slate-800 text-lg">
+                            🔬 Agronomic Status: <span id="displayX" class="text-emerald-600">0</span> kg/ha Potassium
+                        </h3>
+                        <span id="evaluationBadge" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="text-xs text-slate-400 font-medium block">Net Revenue Margin f(x)</span>
+                            <span id="displayY" class="text-2xl font-black text-slate-800">RM 0.00</span>
+                            <span class="text-xs text-slate-500 block mt-1">Per hectare profit value</span>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="text-xs text-slate-400 font-medium block">Marginal Rate of Change f'(x)</span>
+                            <span id="displayDerivative" class="text-2xl font-black">0.00</span>
+                            <span class="text-xs text-slate-500 block mt-1">RM shift for each additional kg added</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border-l-4 border-l-emerald-600 shadow-2xs">
+                        <span class="text-xs font-bold text-slate-500 uppercase tracking-wider block mb-1">Food Security Interpretation</span>
+                        <p id="laymanInsightBlock" class="text-sm text-slate-700 leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        // Mathematical Functions Formulas Setup
+        // f(x) = -0.5x^2 + 90x + 2000
+        function calculateNetProfit(x) {
+            return (-0.5 * Math.pow(x, 2)) + (90 * x) + 2000;
+        }
+
+        // f'(x) = -x + 90
+        function calculateDerivative(x) {
+            return (-1 * x) + 90;
+        }
+
+        // Generating Step Iteration Data Metrics (x values from 0 to 180 in steps of 15)
+        const labelsArray = [];
+        const absoluteProfitArray = [];
+        for (let nutrient = 0; nutrient <= 180; nutrient += 15) {
+            labelsArray.push(nutrient);
+            absoluteProfitArray.push(calculateNetProfit(nutrient));
+        }
+
+        // Initialize Interactive Chart.js Framework Engine
+        const ctxElement = document.getElementById('foodSecurityChart').getContext('2d');
+        const securityChartInstance = new Chart(ctxElement, {
+            type: 'line',
+            data: {
+                labels: labelsArray,
+                datasets: [{
+                    label: 'Net Economic Output Value (RM/ha)',
+                    data: absoluteProfitArray,
+                    borderColor: '#16a34a', // Green 600
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(22, 163, 74, 0.05)',
+                    fill: true,
+                    tension: 0.2,
+                    pointBackgroundColor: '#15803d', // Green 700
+                    pointRadius: 6,
+                    pointHoverRadius: 9,
+                    pointHoverBackgroundColor: '#d97706' // Amber 600
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { weight: '600' } }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Potassium Input Level (kg/ha)',
+                            font: { weight: 'bold' }
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Net Operational Income Margin (RM/ha)',
+                            font: { weight: 'bold' }
+                        }
+                    }
+                },
+                animation: {
+                    duration: 1400,
+                    easing: 'easeOutQuart'
+                },
+                // Graph Event Target Capture Listener Configuration
+                onClick: (event, clickedElements) => {
+                    if (clickedElements.length > 0) {
+                        const selectionIndex = clickedElements[0].index;
+                        const targetNutrientX = labelsArray[selectionIndex];
+                        renderInteractiveDashboard(targetNutrientX);
+                    }
+                }
+            }
+        });
+
+        // Compute Mathematical Outcomes and Update Dynamic UI Blocks
+        function renderInteractiveDashboard(xValue) {
+            const finalProfitFx = calculateNetProfit(xValue);
+            const finalRateDfx = calculateDerivative(xValue);
+
+            const idleUIBlock = document.getElementById('idleStateText');
+            const activeUIBlock = document.getElementById('activeStateContent');
+            const dynamicPanelBg = document.getElementById('feedbackWrapper');
+
+            // Synchronize Data Values onto Content Elements
+            document.getElementById('displayX').innerText = xValue;
+            document.getElementById('displayY').innerText = `RM ${finalProfitFx.toFixed(2)}`;
+            document.getElementById('displayDerivative').innerText = finalRateDfx > 0 ? `+${finalRateDfx.toFixed(2)}` : finalRateDfx.toFixed(2);
+
+            let messageString = "";
+            let badgeTitle = "";
+            let badgeStyleClasses = "";
+
+            // Evaluate Biological Profit Status based on Derivative Sign
+            if (finalRateDfx > 0) {
+                badgeTitle = "Under-Supplemented (Highly Profitable Area)";
+                badgeStyleClasses = "bg-blue-100 text-blue-800 border border-blue-200";
+                messageString = `The derivative is positive ($f'(x) > 0$). At this application scale, every extra kilogram of potassium generates an incremental <strong>RM ${finalRateDfx.toFixed(2)}</strong> in profit per hectare. The paddy growth and stalk thickness are spiking efficiently. <em>Action: You should increase fertilizer allocation to maximize field yields.</em>`;
+                dynamicPanelBg.className = "bg-blue-50/50 border border-blue-200 rounded-2xl p-6 transition-all duration-300";
+            } else if (finalRateDfx === 0) {
+                badgeTitle = "Optimal Food Security Yield Equilibrium";
+                badgeStyleClasses = "bg-emerald-100 text-emerald-800 border border-emerald-200";
+                messageString = `The derivative is exactly zero ($f'(x) = 0$). You have reached absolute efficiency optimization. At ${xValue} kg/ha, the cost of purchasing more fertilizer balances perfectly with the economic value of the increased rice crop yield. This maximizes food security margins without input resource waste.`;
+                dynamicPanelBg.className = "bg-emerald-50 border border-emerald-200 rounded-2xl p-6 transition-all duration-300";
+            } else {
+                badgeTitle = "Diminishing Returns (Loss-Making Area)";
+                badgeStyleClasses = "bg-rose-100 text-rose-800 border border-rose-200";
+                messageString = `The derivative is negative ($f'(x) < 0$). Adding more potassium causes your net revenue margin to drop by <strong>RM ${Math.abs(finalRateDfx).toFixed(2)}</strong> for each extra kilogram applied. The crop root systems are saturated and cannot convert additional nutrients into grains, meaning further input costs are actively reducing operational profit. <em>Action: Scale back fertilizer application.</em>`;
+                dynamicPanelBg.className = "bg-rose-50/50 border border-rose-200 rounded-2xl p-6 transition-all duration-300";
+            }
+
+            // Apply Classes and Styles onto Target Nodes
+            const badgeContainer = document.getElementById('evaluationBadge');
+            badgeContainer.innerText = badgeTitle;
+            badgeContainer.className = `px-3 py-1 rounded-full text-xs font-bold ${badgeStyleClasses}`;
+            
+            document.getElementById('laymanInsightBlock').innerHTML = messageString;
+
+            // Shift Visibility Elements
+            idleUIBlock.classList.add('hidden');
+            activeUIBlock.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
